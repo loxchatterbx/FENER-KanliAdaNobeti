@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#04090a">
+  <meta name="description" content="FENER: Kanlı Ada Nöbeti — fenerin kandilini körüklediğin, karanlıktan gelen gölgeleri ışınladığın yedi gecelik korku clicker oyunu.">
+  <title>FENER — Kanlı Ada Nöbeti</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071012'/%3E%3Cpath d='M32 12c9 9 15 16 15 25a15 15 0 0 1-30 0c0-6 3-10 7-14 0 4 2 6 5 7-1-7-1-12 3-18Z' fill='%23f4b65a'/%3E%3Cpath d='M32 34c4 4 6 7 6 11a6 6 0 0 1-12 0c0-4 2-6 4-9 0 2 1 3 2 3 0-2 0-3 0-5Z' fill='%23fff3d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       ANA EKRAN
+       ============================================================ -->
+  <section id="titleScreen" class="screen title-screen" aria-label="Fener: Kanlı Ada Nöbeti">
+    <div class="title-art" aria-hidden="true">
+      <svg class="title-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#020708"/>
+            <stop offset=".28" stop-color="#06151a"/>
+            <stop offset=".54" stop-color="#0f282c"/>
+            <stop offset=".76" stop-color="#263e3d"/>
+            <stop offset="1" stop-color="#526054"/>
+          </linearGradient>
+          <radialGradient id="tMoonGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#d9e6d4" stop-opacity=".5"/>
+            <stop offset=".3" stop-color="#a9c3b6" stop-opacity=".2"/>
+            <stop offset=".65" stop-color="#86a7a1" stop-opacity=".06"/>
+            <stop offset="1" stop-color="#86a7a1" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="tMoonDisc" cx=".4" cy=".35" r=".7">
+            <stop offset="0" stop-color="#f6f1dd"/>
+            <stop offset=".7" stop-color="#cdd5c5"/>
+            <stop offset="1" stop-color="#9fb2a7"/>
+          </radialGradient>
+          <linearGradient id="tHaze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a6b8a8" stop-opacity="0"/>
+            <stop offset=".72" stop-color="#a6b8a8" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#c9d2c1" stop-opacity=".46"/>
+          </linearGradient>
+          <linearGradient id="tSea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#233d3e"/>
+            <stop offset=".16" stop-color="#122b2e"/>
+            <stop offset=".55" stop-color="#081a1d"/>
+            <stop offset="1" stop-color="#030b0d"/>
+          </linearGradient>
+          <radialGradient id="tLampGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fff6da" stop-opacity=".95"/>
+            <stop offset=".16" stop-color="#ffd380" stop-opacity=".78"/>
+            <stop offset=".42" stop-color="#f09b42" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#f09b42" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="tBeamL" cx="1" cy=".506" r="1.05">
+            <stop offset="0" stop-color="#fff2cf" stop-opacity=".9"/>
+            <stop offset=".07" stop-color="#ffe0a0" stop-opacity=".7"/>
+            <stop offset=".28" stop-color="#ffd487" stop-opacity=".32"/>
+            <stop offset=".62" stop-color="#ffd487" stop-opacity=".11"/>
+            <stop offset="1" stop-color="#ffd487" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="tBeamR" cx="0" cy=".506" r="1.05">
+            <stop offset="0" stop-color="#fff2cf" stop-opacity=".9"/>
+            <stop offset=".07" stop-color="#ffe0a0" stop-opacity=".7"/>
+            <stop offset=".28" stop-color="#ffd487" stop-opacity=".32"/>
+            <stop offset=".62" stop-color="#ffd487" stop-opacity=".11"/>
+            <stop offset="1" stop-color="#ffd487" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="tTower" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#102326"/>
+            <stop offset=".35" stop-color="#0a181b"/>
+            <stop offset="1" stop-color="#040b0d"/>
+          </linearGradient>
+          <linearGradient id="tCliff" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0a191b"/>
+            <stop offset=".35" stop-color="#061113"/>
+            <stop offset="1" stop-color="#020607"/>
+          </linearGradient>
+          <linearGradient id="tGlass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff8e3"/>
+            <stop offset=".5" stop-color="#ffd07a"/>
+            <stop offset="1" stop-color="#e08a37"/>
+          </linearGradient>
+          <linearGradient id="tRainFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+            <stop offset=".35" stop-color="#fff" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#fff" stop-opacity=".05"/>
+          </linearGradient>
+          <filter id="blurL" x="-30%" y="-60%" width="160%" height="220%">
+            <feGaussianBlur stdDeviation="30"/>
+          </filter>
+          <filter id="blurM" x="-30%" y="-60%" width="160%" height="220%">
+            <feGaussianBlur stdDeviation="12"/>
+          </filter>
+          <filter id="blurS" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3"/>
+          </filter>
+          <pattern id="rainA" width="210" height="210" patternUnits="userSpaceOnUse" patternTransform="rotate(13)">
+            <line x1="22" y1="-10" x2="22" y2="46" stroke="url(#tRainFade)" stroke-width="1.2" opacity=".5"/>
+            <line x1="138" y1="72" x2="138" y2="122" stroke="url(#tRainFade)" stroke-width="1" opacity=".38"/>
+          </pattern>
+          <pattern id="rainB" width="330" height="330" patternUnits="userSpaceOnUse" patternTransform="rotate(13)">
+            <line x1="55" y1="-20" x2="55" y2="92" stroke="url(#tRainFade)" stroke-width="1.7" opacity=".34"/>
+            <line x1="245" y1="120" x2="245" y2="214" stroke="url(#tRainFade)" stroke-width="1.4" opacity=".26"/>
+          </pattern>
+          <path id="waveA" d="M0 706 Q90 690 180 706 T360 706 T540 706 T720 706 V900 H0 Z"/>
+          <path id="waveB" d="M0 752 Q110 730 220 752 T440 752 T660 752 T880 752 V900 H0 Z"/>
+          <path id="waveC" d="M0 814 Q130 788 260 814 T520 814 T780 814 T1040 814 V900 H0 Z"/>
+          <clipPath id="skyClip"><rect x="0" y="0" width="1440" height="650"/></clipPath>
+        </defs>
+
+        <!-- Gökyüzü -->
+        <rect width="1440" height="900" fill="url(#tSky)"/>
+        <g fill="#e8e4cf" opacity=".5">
+          <circle cx="120" cy="86" r="1.3"/><circle cx="240" cy="132" r="1"/><circle cx="468" cy="64" r="1.4"/>
+          <circle cx="640" cy="118" r="1"/><circle cx="736" cy="52" r="1.2"/><circle cx="86" cy="196" r="1"/>
+          <circle cx="560" cy="196" r="1"/><circle cx="900" cy="78" r="1.2"/><circle cx="1352" cy="110" r="1.2"/>
+          <circle cx="1290" cy="58" r="1"/><circle cx="398" cy="40" r="1"/>
+        </g>
+
+        <!-- Uzak bulutlar -->
+        <g class="cloud c-back" filter="url(#blurL)" opacity=".9">
+          <ellipse cx="160" cy="310" rx="280" ry="72" fill="#071317"/>
+          <ellipse cx="580" cy="250" rx="330" ry="62" fill="#0a1b1f"/>
+          <ellipse cx="1010" cy="160" rx="360" ry="80" fill="#061014"/>
+          <ellipse cx="1320" cy="320" rx="260" ry="64" fill="#0a1a1e"/>
+        </g>
+
+        <!-- Ay -->
+        <circle cx="806" cy="152" r="190" fill="url(#tMoonGlow)"/>
+        <circle cx="672" cy="150" r="126" fill="url(#tMoonGlow)" opacity=".6"/>
+        <circle cx="806" cy="152" r="46" fill="url(#tMoonDisc)" opacity=".92"/>
+        <circle cx="790" cy="140" r="7.5" fill="#a8b8ac" opacity=".35"/>
+        <circle cx="820" cy="168" r="11" fill="#a8b8ac" opacity=".28"/>
+        <circle cx="817" cy="134" r="4" fill="#a8b8ac" opacity=".3"/>
+
+        <!-- Dönen fener hüzmesi -->
+        <g class="beam-rotator" style="mix-blend-mode:screen">
+          <animateTransform attributeName="transform" type="rotate" values="-52 1121 272; -20 1121 272; -34 1121 272; -52 1121 272" keyTimes="0; 0.42; 0.72; 1" calcMode="spline" keySplines="0.4 0 0.6 1; 0.4 0 0.6 1; 0.4 0 0.6 1" dur="13s" repeatCount="indefinite"/>
+          <path d="M1121 272 L-980 18 L-980 520 Z" fill="url(#tBeamL)"/>
+          <path d="M1121 272 L-760 150 L-760 392 Z" fill="url(#tBeamL)" opacity=".62"/>
+          <path d="M1121 272 L3222 18 L3222 526 Z" fill="url(#tBeamR)" opacity=".7"/>
+        </g>
+
+        <!-- Alçak bulutlar -->
+        <g class="cloud c-mid" filter="url(#blurM)" opacity=".5">
+          <ellipse cx="340" cy="378" rx="240" ry="34" fill="#1c3233"/>
+          <ellipse cx="720" cy="428" rx="300" ry="38" fill="#182d2e"/>
+          <ellipse cx="1150" cy="386" rx="250" ry="32" fill="#12272a"/>
+        </g>
+
+        <!-- Ufuk pusu -->
+        <rect x="0" y="500" width="1440" height="158" fill="url(#tHaze)"/>
+
+        <!-- Deniz -->
+        <rect x="0" y="642" width="1440" height="258" fill="url(#tSea)"/>
+        <line x1="0" y1="642" x2="1440" y2="642" stroke="#c8d2c0" stroke-opacity=".26" stroke-width="1.2"/>
+        <g class="moon-path" fill="#e7e3ca" opacity=".4">
+          <rect x="778" y="654" width="56" height="3" rx="1.5"/>
+          <rect x="791" y="664" width="30" height="2.2" rx="1.1"/>
+          <rect x="770" y="676" width="44" height="2.4" rx="1.2"/>
+          <rect x="794" y="692" width="20" height="2" rx="1"/>
+          <rect x="778" y="710" width="32" height="2" rx="1"/>
+        </g>
+
+        <!-- Dalgalar -->
+        <g class="wave wave-a" opacity=".92">
+          <use href="#waveA" x="0"/><use href="#waveA" x="720"/><use href="#waveA" x="1440"/><use href="#waveA" x="-720"/>
+        </g>
+        <g class="wave wave-b" opacity=".95">
+          <use href="#waveB" x="0" fill="#07171a"/><use href="#waveB" x="880" fill="#07171a"/><use href="#waveB" x="1760" fill="#07171a"/><use href="#waveB" x="-880" fill="#07171a"/>
+          <path d="M0 752 Q110 730 220 752 T440 752 T660 752 T880 752" fill="none" stroke="#76928d" stroke-opacity=".24" stroke-width="2"/>
+          <path d="M880 752 Q990 730 1100 752 T1320 752 T1540 752 T1760 752" fill="none" stroke="#76928d" stroke-opacity=".2" stroke-width="2"/>
+        </g>
+        <g class="wave wave-c" opacity=".92">
+          <use href="#waveC" x="-1040" fill="#041013"/><use href="#waveC" x="0" fill="#041013"/><use href="#waveC" x="1040" fill="#041013"/><use href="#waveC" x="2080" fill="#041013"/><use href="#waveC" x="3120" fill="#041013"/>
+          <path d="M0 814 Q130 788 260 814 T520 814 T780 814 T1040 814 M1040 814 Q1170 788 1300 814 T1560 814 T1820 814 T2080 814" fill="none" stroke="#5f7c79" stroke-opacity=".26" stroke-width="2.4"/>
+        </g>
+
+        <!-- Denizden yükselen sis -->
+        <g class="fog fog-a" filter="url(#blurL)" opacity=".5">
+          <ellipse cx="420" cy="660" rx="460" ry="44" fill="#93a9a0"/>
+        </g>
+        <g class="fog fog-b" filter="url(#blurL)" opacity=".36">
+          <ellipse cx="1050" cy="700" rx="420" ry="48" fill="#819991"/>
+        </g>
+
+        <!-- Kayalık ve fener -->
+        <g class="headland">
+          <!-- Uçurum -->
+          <path d="M800 900 L848 858 L882 836 L912 790 L946 772 L972 728 L1002 704 L1012 664 L1066 654 L1196 654 L1224 686 L1274 706 L1322 742 L1392 762 L1440 778 L1440 900 Z" fill="url(#tCliff)"/>
+          <path d="M912 790 L946 772 L972 728 L1002 704 L1012 664 L1066 654 L1196 654 L1224 686 L1274 706 L1322 742 L1392 762" fill="none" stroke="#3d5955" stroke-opacity=".5" stroke-width="2"/>
+          <path d="M1010 668 L1036 690 L1094 662 M1204 660 L1226 704 L1284 712 M900 842 L930 828 L952 850 M1320 780 L1378 790" fill="none" stroke="#1c3233" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <path d="M1020 654 l5 -16 l4 14 M1032 652 l7 -12 l3 12 M1176 652 l4 -14 l5 14 M1190 654 l6 -11 l4 11" fill="#0a191b" stroke="none"/>
+
+          <!-- Bekçi evi -->
+          <rect x="1002" y="610" width="78" height="46" fill="#050f11"/>
+          <path d="M990 612 L1041 576 L1092 612 Z" fill="#071416"/>
+          <path d="M1038 582 L1038 562 L1050 562 L1050 592 Z" fill="#050e10"/>
+          <rect x="1024" y="626" width="14" height="18" rx="7" fill="#ffc56a" class="warm-window"/>
+          <rect x="1052" y="628" width="10" height="15" rx="5" fill="#1d3435"/>
+
+          <!-- Kule -->
+          <path d="M1088 656 L1100 306 L1142 306 L1154 656 Z" fill="url(#tTower)"/>
+          <path d="M1099 332 L1143 332 L1145 362 L1097 362 Z" fill="#22393a" opacity=".55"/>
+          <path d="M1094 468 L1147 468 L1148 500 L1093 500 Z" fill="#22393a" opacity=".38"/>
+          <path d="M1088 620 L1154 620 L1154 656 L1088 656 Z" fill="#050d0f"/>
+          <path d="M1122 308 L1121 656" stroke="#365150" stroke-opacity=".28" stroke-width="1.5"/>
+          <path d="M1100 306 L1096 328 M1142 306 L1146 328" stroke="#ffd58b" stroke-opacity=".25" stroke-width="2"/>
+          <rect x="1115" y="386" width="9" height="20" rx="4.5" fill="#f7b65a" opacity=".8" class="warm-window"/>
+          <rect x="1115" y="536" width="9" height="20" rx="4.5" fill="#1b3032"/>
+
+          <!-- Galeri -->
+          <line x1="1072" y1="284" x2="1170" y2="284" stroke="#2e4747" stroke-width="2"/>
+          <path d="M1074 284 V300 M1090 284 V300 M1152 284 V300 M1168 284 V300" stroke="#2e4747" stroke-width="2"/>
+          <rect x="1080" y="298" width="82" height="9" rx="3" fill="#152829"/>
+          <rect x="1080" y="298" width="82" height="2" rx="1" fill="#45605c" opacity=".55"/>
+
+          <!-- Fener odası -->
+          <rect x="1098" y="244" width="46" height="54" fill="#081517" stroke="#2f4a49" stroke-width="1.4"/>
+          <rect x="1102" y="249" width="38" height="44" fill="url(#tGlass)"/>
+          <path d="M1111.5 248 V294 M1121 248 V294 M1130.5 248 V294 M1140 248 V294" stroke="#0d1b1d" stroke-width="1.6" opacity=".82"/>
+          <path d="M1102 264 H1140 M1102 280 H1140" stroke="#0d1b1d" stroke-width="1.2" opacity=".45"/>
+          <!-- Kubbe -->
+          <path d="M1090 246 Q1121 194 1152 246 Z" fill="#0a181a" stroke="#355150" stroke-width="1.4"/>
+          <path d="M1104 240 Q1121 210 1138 240" fill="none" stroke="#456361" stroke-width="1" opacity=".45"/>
+          <line x1="1121" y1="204" x2="1121" y2="176" stroke="#2e4948" stroke-width="2.4"/>
+          <circle cx="1121" cy="174" r="4.5" fill="#1d3233" stroke="#456361" stroke-width="1"/>
+          <path d="M1106 176 L1136 176 L1121 169 Z" fill="#2a4544"/>
+
+          <!-- Fener ışığı -->
+          <g class="lantern-bloom">
+            <circle cx="1121" cy="272" r="170" fill="url(#tLampGlow)" opacity=".85"/>
+            <circle cx="1121" cy="272" r="62" fill="url(#tLampGlow)"/>
+          </g>
+          <circle cx="1121" cy="272" r="12" fill="#fff6df" class="lantern-core"/>
+
+          <!-- Kıyıya vuran köpük -->
+          <g class="foam" fill="none" stroke="#c7d5cb" stroke-linecap="round">
+            <path d="M836 868 q 34 -12 66 -2 q 26 8 50 -4" stroke-width="2.4" opacity=".32"/>
+            <path d="M862 892 q 44 -12 88 -2 q 30 7 60 -6" stroke-width="1.8" opacity=".22"/>
+            <path d="M1216 836 q 30 -10 58 0 q 24 8 46 -2" stroke-width="2" opacity=".25"/>
+          </g>
+        </g>
+
+        <!-- Ön sis -->
+        <g class="fog fog-c" filter="url(#blurL)" opacity=".3">
+          <ellipse cx="780" cy="760" rx="520" ry="60" fill="#8da39b"/>
+        </g>
+
+        <!-- Yağmur -->
+        <g class="rain-layer rain-far" clip-path="url(#skyClip)">
+          <rect x="-300" y="-300" width="2200" height="1500" fill="url(#rainB)"/>
+        </g>
+        <g class="rain-layer rain-near">
+          <rect x="-300" y="-300" width="2200" height="1500" fill="url(#rainA)" opacity=".72"/>
+        </g>
+
+        <!-- Şimşek -->
+        <rect class="t-flash" x="0" y="0" width="1440" height="720" fill="#d8ebe6" clip-path="url(#skyClip)"/>
+      </svg>
+    </div>
+    <div class="title-shade" aria-hidden="true"></div>
+
+    <header class="title-top">
+      <div class="title-brand">
+        <span class="brand-flame" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2.5c3.9 3.7 6.4 6.9 6.4 10.9a6.4 6.4 0 0 1-12.8 0c0-2.5 1.2-4.2 3-5.9.1 1.7.8 2.6 2.1 3.1-.4-3 .1-5.2 1.3-8.1Z"/></svg>
+        </span>
+        <span>KANLI ADA FENERİ</span>
+      </div>
+      <button id="titleSoundBtn" class="pill-btn" type="button" aria-pressed="true" title="Sesi aç / kapat">
+        <svg class="ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6.2a8.4 8.4 0 0 1 0 11.6"/></svg>
+        <svg class="ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>
+        <span id="titleSoundLabel">Ses Açık</span>
+      </button>
+    </header>
+
+    <div class="title-content">
+      <p class="eyebrow title-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>KANLI ADA · 1874</p>
+      <h1 class="logo" aria-label="Fener">FENER</h1>
+      <p class="title-sub">Yedi gece. Tek bir ışık.</p>
+      <p class="title-story">Fenerin kandili sönmek üzere. Sis her gece yükseliyor ve denizden gelenler ışığa doğru yürüyor. Fitili körükle, gölgeleri ışınla; şafak sökene kadar kandili söndürme.</p>
+
+      <div class="title-actions">
+        <button id="startBtn" class="btn btn-primary btn-hero" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c4.3 4 7 7.4 7 11.7a7 7 0 0 1-14 0c0-2.7 1.3-4.6 3.3-6.3.1 1.8.8 2.8 2.2 3.3-.4-3.2.2-5.6 1.5-8.7Z"/><path d="M12 14.2c1.6 1.4 2.4 2.5 2.4 4a2.4 2.4 0 0 1-4.8 0c0-1.4.8-2.4 1.7-3.5.1.7.4 1 .7 1.2 0-.6 0-1.1 0-1.7Z" class="flame-inner"/></svg>
+          <span>Nöbete Başla</span>
+          <svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button id="howBtn" class="btn btn-ghost btn-hero" type="button">
+          <span>Nasıl Oynanır?</span>
+        </button>
+      </div>
+
+      <ul class="title-features" aria-label="Oyunun temel özellikleri">
+        <li>
+          <span class="feat-num">I</span>
+          <div><strong>Fitili körükle</strong><small>Tıkla, kor topla, ışığı ayakta tut.</small></div>
+        </li>
+        <li>
+          <span class="feat-num">II</span>
+          <div><strong>Gölgeleri ışınla</strong><small>Kandile ulaşmalarına izin verme.</small></div>
+        </li>
+        <li>
+          <span class="feat-num">III</span>
+          <div><strong>Şafağa kadar dayan</strong><small>Yedi gece. Her biri diğerinden derin.</small></div>
+        </li>
+      </ul>
+    </div>
+
+    <footer class="title-foot">
+      <span>KANLI ADA FENERİ · NÖBET KAYDI 1874</span>
+      <span class="foot-hint">Kulaklıkla oynamanız önerilir</span>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       OYUN
+       ============================================================ -->
+  <div id="game" class="game" aria-hidden="true">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-flame" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2.5c3.9 3.7 6.4 6.9 6.4 10.9a6.4 6.4 0 0 1-12.8 0c0-2.5 1.2-4.2 3-5.9.1 1.7.8 2.6 2.1 3.1-.4-3 .1-5.2 1.3-8.1Z"/></svg>
+        </span>
+        <div class="brand-text">
+          <strong>FENER</strong>
+          <span>KANLI ADA NÖBETİ</span>
+        </div>
+      </div>
+
+      <div class="night-status" aria-label="Gece ilerlemesi">
+        <div class="night-labels">
+          <span class="night-count">GECE <b id="nightNum">1</b><i>/</i>7</span>
+          <strong id="nightTitle">Kıyıdaki Ayak Sesleri</strong>
+        </div>
+        <div class="night-track" id="nightTrack">
+          <div class="night-fill" id="nightFill"></div>
+          <div class="boss-marker" id="bossMarker" title="Kaptan geliyor" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.4 1.1 4.3 3 5.6V19h8v-3.4c1.9-1.3 3-3.2 3-5.6a7 7 0 0 0-7-7Zm-3.4 7.2h1.7v1.8H8.6v-1.8Zm5.1 0h1.7v1.8h-1.7v-1.8ZM10 16.2h4v1.4h-4v-1.4Z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="helpBtn" class="icon-btn" type="button" aria-label="Nasıl oynanır?" title="Nasıl oynanır?">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.9"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button id="soundBtn" class="icon-btn" type="button" aria-label="Sesi aç / kapat" aria-pressed="true" title="Ses">
+          <svg class="ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6.2a8.4 8.4 0 0 1 0 11.6"/></svg>
+          <svg class="ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>
+        </button>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Nöbeti duraklat" title="Duraklat (Esc)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Sahne -->
+      <section class="stage-wrap" aria-label="Fener sahnesi">
+        <div class="stage" id="stage">
+          <canvas id="scene" aria-label="Fener odası. Fenere tıklayarak fitili körükle, gölgelere tıklayarak onları ışınla."></canvas>
+
+          <div class="hud">
+            <div class="hud-top">
+              <div class="hud-chip kor-chip" title="Kor: Atölyedeki yükseltmeleri satın almak için kullanılır.">
+                <span class="chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2.8c4.3 4 7 7.4 7 11.7a7 7 0 0 1-14 0c0-2.7 1.3-4.6 3.3-6.3.1 1.8.8 2.8 2.2 3.3-.4-3.2.2-5.6 1.5-8.7Z"/><path d="M12 14.2c1.6 1.4 2.4 2.5 2.4 4a2.4 2.4 0 0 1-4.8 0c0-1.4.8-2.4 1.7-3.5.1.7.4 1 .7 1.2 0-.6 0-1.1 0-1.7Z" class="flame-inner"/></svg>
+                </span>
+                <span class="chip-text"><small>KOR</small><strong id="korVal">0</strong></span>
+                <span class="kor-rate" id="korRate">+1 / tık</span>
+              </div>
+
+              <div class="light-hud" id="lightHud">
+                <div class="light-head">
+                  <span class="light-label">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+                    KANDİL IŞIĞI
+                  </span>
+                  <strong id="lightPct">%100</strong>
+                </div>
+                <div class="light-bar" role="progressbar" aria-label="Kandil ışığı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="lightBar">
+                  <div class="light-fill" id="lightFill"></div>
+                  <div class="light-sheen" aria-hidden="true"></div>
+                </div>
+                <div class="light-sub">
+                  <span id="lightRate">Denge: 0.0 Işık/sn</span>
+                  <span id="lightBlackout"></span>
+                </div>
+              </div>
+
+              <div class="hud-chip combo-chip" id="comboChip" title="Ardı ardına fenere tıklamak Kor kazancını çoğaltır.">
+                <span class="chip-text"><small>ALEVCİ</small><strong id="comboVal">x1.00</strong></span>
+                <div class="combo-meter"><span id="comboFill"></span></div>
+              </div>
+            </div>
+
+            <div class="stage-banner" id="stageBanner" aria-live="polite">
+              <span id="bannerKicker"></span>
+              <strong id="bannerTitle"></strong>
+              <i aria-hidden="true"></i>
+            </div>
+
+            <div class="warning" id="warning" role="status">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 9.5v4.6"/><circle cx="12" cy="16.7" r=".7" fill="currentColor" stroke="none"/></svg>
+              <span id="warningText">Işık tükeniyor — fitili körükle</span>
+            </div>
+
+            <div class="boss-hud" id="bossHud" hidden>
+              <div class="boss-hud-head">
+                <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.4 1.1 4.3 3 5.6V19h8v-3.4c1.9-1.3 3-3.2 3-5.6a7 7 0 0 0-7-7Zm-3.4 7.2h1.7v1.8H8.6v-1.8Zm5.1 0h1.7v1.8h-1.7v-1.8ZM10 16.2h4v1.4h-4v-1.4Z"/></svg>BOĞULAN KAPTAN</span>
+                <b id="bossHpText">%100</b>
+              </div>
+              <div class="boss-bar"><span id="bossFill"></span></div>
+            </div>
+
+            <div class="hud-bottom">
+              <div class="hint-pill">
+                <span><kbd>Tıkla</kbd> Fenere: fitili körükle</span>
+                <i aria-hidden="true"></i>
+                <span><kbd>Tıkla</kbd> Gölgeye: ışınla</span>
+              </div>
+              <div class="wave-info" id="waveInfo">Kalan 00:55</div>
+            </div>
+          </div>
+
+          <!-- Duraklat / gece sonu / ölüm penceresi -->
+          <div class="stage-modal" id="stageModal" hidden>
+            <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+              <div class="modal-sigil" id="modalSigil" aria-hidden="true"></div>
+              <p class="eyebrow" id="modalEyebrow"></p>
+              <h2 id="modalTitle"></h2>
+              <p class="modal-text" id="modalText"></p>
+              <div class="modal-stats" id="modalStats"></div>
+              <div class="modal-actions">
+                <button class="btn btn-primary btn-compact" id="modalPrimary" type="button">
+                  <span id="modalPrimaryLabel">Devam Et</span>
+                  <svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <button class="btn btn-ghost btn-compact" id="modalSecondary" type="button">Bu Geceyi Baştan Al</button>
+              </div>
+              <p class="modal-foot" id="modalFoot"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-caption">
+          <span class="caption-quote">“Kandil sönerse ada onu hatırlar.” <i>— Nöbetçi Defteri, 1874</i></span>
+          <span class="caption-keys"><kbd>Boşluk</kbd> Körükle <span>·</span> <kbd>1</kbd>–<kbd>7</kbd> Yükseltme <span>·</span> <kbd>Esc</kbd> Duraklat</span>
+        </div>
+      </section>
+
+      <!-- Atölye -->
+      <aside class="sidebar" aria-label="Atölye ve nöbet defteri">
+        <div class="side-head">
+          <div>
+            <p class="eyebrow">ATÖLYE</p>
+            <h2>Bakım Defteri</h2>
+          </div>
+          <div class="side-meta">
+            <span class="side-kor" id="sideKor" title="Kalan Kor">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c4.3 4 7 7.4 7 11.7a7 7 0 0 1-14 0c0-2.7 1.3-4.6 3.3-6.3.1 1.8.8 2.8 2.2 3.3-.4-3.2.2-5.6 1.5-8.7Z"/><path d="M12 14.2c1.6 1.4 2.4 2.5 2.4 4a2.4 2.4 0 0 1-4.8 0c0-1.4.8-2.4 1.7-3.5.1.7.4 1 .7 1.2 0-.6 0-1.1 0-1.7Z" class="flame-inner"/></svg>
+              <small>KOR</small>
+              <strong id="sideKorVal">0</strong>
+            </span>
+            <span class="side-count" id="shopCount" title="Alınan toplam yükseltme seviyesi">0 seviye</span>
+          </div>
+        </div>
+
+        <div class="upgrade-list" id="upgradeList" role="list"></div>
+
+        <div class="journal" aria-label="Nöbet defteri kayıtları">
+          <div class="journal-head">
+            <span><i aria-hidden="true"></i>NÖBET DEFTERİ</span>
+            <time id="journalClock">21:99</time>
+          </div>
+          <div class="journal-entries" id="journalEntries" aria-live="polite"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       FİNAL EKRANI
+       ============================================================ -->
+  <section id="endingScreen" class="screen ending-screen is-hidden" aria-label="Final: Şafak" aria-hidden="true">
+    <div class="ending-art" aria-hidden="true">
+      <div class="ending-sun"></div>
+      <div class="ending-rays"></div>
+      <div class="ending-sea">
+        <svg viewBox="0 0 1440 360" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 92 Q120 64 240 92 T480 92 T720 92 T960 92 T1200 92 T1440 92 V360 H0 Z" fill="#1a2c2e" opacity=".8"/>
+          <path d="M0 144 Q180 110 360 144 T720 144 T1080 144 T1440 144 V360 H0 Z" fill="#0c1c1f" opacity=".92"/>
+          <path d="M0 212 Q150 178 300 212 T600 212 T900 212 T1200 212 T1500 212 V360 H0 Z" fill="#061114"/>
+          <path d="M0 290 Q200 250 400 290 T800 290 T1200 290 T1600 290 V360 H0 Z" fill="#03090b"/>
+        </svg>
+      </div>
+      <svg class="ending-lighthouse" viewBox="0 0 520 460" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 460 L120 424 L170 382 L220 344 L268 314 L308 280 L400 272 L460 296 L520 310 V460 Z" fill="#030a0c"/>
+        <path d="M222 280 L242 66 L286 66 L306 280 Z" fill="#061214"/>
+        <path d="M236 96 L292 96 L294 116 L234 116 Z" fill="#152829" opacity=".8"/>
+        <path d="M226 218 L300 218 L301 238 L225 238 Z" fill="#152829" opacity=".58"/>
+        <rect x="238" y="48" width="52" height="22" fill="#091719" stroke="#2a4140" stroke-width="1.5"/>
+        <path d="M230 50 Q264 8 298 50 Z" fill="#071416" stroke="#2a4140" stroke-width="1.5"/>
+        <path d="M226 72 H302" stroke="#2a4140" stroke-width="3"/>
+        <path d="M240 50 V70 M253 50 V70 M266 50 V70 M279 50 V70 M292 50 V70" stroke="#132829" stroke-width="2" opacity=".8"/>
+        <circle cx="264" cy="60" r="6" fill="#3d4b47" opacity=".7"/>
+        <path d="M108 426 L160 384 L162 460 L80 460 Z" fill="#040d0f"/>
+        <rect x="308" y="250" width="66" height="34" fill="#030b0d"/>
+        <rect x="326" y="262" width="10" height="13" rx="5" fill="#ffc46a" opacity=".65"/>
+      </svg>
+    </div>
+    <div class="ending-shade" aria-hidden="true"></div>
+
+    <div class="ending-content">
+      <p class="eyebrow ending-eyebrow">YEDİNCİ GECE · ŞAFAK</p>
+      <h1 class="ending-title">Fener <em>söndü.</em><br>Sen hâlâ buradasın.</h1>
+      <div class="ending-text">
+        <p>Kaptan geri çekildiğinde kandil kendiliğinden söndü. Kıyıya, yedi gecedir ilk kez, gri bir ışık vurdu.</p>
+        <p>Aşağı indiğinde iskele boştu. Denizde yüzlerce küçük ışık vardı; hepsi sana bakıyordu. Aralarından biri, en eskisi, yavaşça göz kırptı.</p>
+        <p>O geceden beri Kanlı Ada’nın feneri her akşam kendiliğinden yanıyor. İçeride birinin fitili körüklediğini duyabilirsin. Kapıyı açan hep bir sonraki nöbetçi olur.</p>
+      </div>
+      <p class="ending-kicker">Fener senden memnun. Şimdi yeni bir nöbetçi arıyor.</p>
+
+      <div class="ending-stats" id="endingStats"></div>
+
+      <div class="ending-actions">
+        <button id="newRunBtn" class="btn btn-primary btn-hero" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c4.3 4 7 7.4 7 11.7a7 7 0 0 1-14 0c0-2.7 1.3-4.6 3.3-6.3.1 1.8.8 2.8 2.2 3.3-.4-3.2.2-5.6 1.5-8.7Z"/><path d="M12 14.2c1.6 1.4 2.4 2.5 2.4 4a2.4 2.4 0 0 1-4.8 0c0-1.4.8-2.4 1.7-3.5.1.7.4 1 .7 1.2 0-.6 0-1.1 0-1.7Z" class="flame-inner"/></svg>
+          <span>Yeni Nöbet Başlat</span>
+        </button>
+        <button id="endingHomeBtn" class="btn btn-ghost btn-hero" type="button">Ana Ekran</button>
+      </div>
+    </div>
+    <footer class="ending-foot">KANLI ADA FENERİ · 1874’TEN BERİ HİÇ SÖNMEDİ</footer>
+  </section>
+
+  <!-- ============================================================
+       NASIL OYNANIR
+       ============================================================ -->
+  <div id="howModal" class="how-modal" hidden>
+    <div class="how-card" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+      <button class="how-close" id="howClose" type="button" aria-label="Kapat">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="eyebrow">NÖBETÇİNİN EL KİTABI</p>
+      <h2 id="howTitle">Kandili nasıl ayakta tutarsın?</h2>
+      <div class="how-grid">
+        <section class="how-step">
+          <span class="how-num">01</span>
+          <h3>Fitili körükle</h3>
+          <p>Fenere tıkla ya da <kbd>Boşluk</kbd> tuşuna bas. Her dokunuş <b>Kor</b> kazandırır ve <b>Işık</b>’ı yükseltir. Ardı ardına tıklamak <b>Alevci</b> çarpanını büyütür.</p>
+        </section>
+        <section class="how-step">
+          <span class="how-num">02</span>
+          <h3>Gölgeleri ışınla</h3>
+          <p>Karanlıktan yaklaşan silüetlere tıkla. Kandile ulaşırlarsa ışığı emerler. Kalın kafalılar birkaç vuruş ister; <b>Fısıldayan</b>’ı önce durdur.</p>
+        </section>
+        <section class="how-step">
+          <span class="how-num">03</span>
+          <h3>Atölyeyi kullan</h3>
+          <p>Korlarını <b>Bakım Defteri</b>’ndeki yükseltmelere harca. Işık sıfıra düşerse karanlık içeri sızar. Yedi geceyi de atlatırsan şafağı görürsün.</p>
+        </section>
+      </div>
+      <div class="how-notes">
+        <div class="how-keys-row">
+          <span><kbd>Boşluk</kbd> Fitili körükle</span>
+          <span><kbd>1</kbd>–<kbd>7</kbd> Yükseltme al</span>
+          <span><kbd>Esc</kbd> Duraklat / kapat</span>
+        </div>
+        <ul class="how-tips">
+          <li><i class="tip-dot dot-drowned"></i><b>Boğulmuş</b> — ağır, inatçı.</li>
+          <li><i class="tip-dot dot-crawler"></i><b>Sürünen</b> — hızlı, kırılgan.</li>
+          <li><i class="tip-dot dot-whisperer"></i><b>Fısıldayan</b> — yaşadıkça ışığı emer.</li>
+          <li><i class="tip-dot dot-sailor"></i><b>Kör Denizci</b> — kalın derili, bol kor.</li>
+          <li><i class="tip-dot dot-twin"></i><b>İkiz</b> — ölünce ikiye ayrılır.</li>
+          <li><i class="tip-dot dot-captain"></i><b>Kaptan</b> — yedinci gecenin sahibi.</li>
+        </ul>
+      </div>
+      <button id="howOk" class="btn btn-primary btn-compact" type="button">Anladım</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       EFEKTLER
+       ============================================================ -->
+  <div id="jumpscare" class="jumpscare" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="jsFace" cx=".46" cy=".4" r=".7">
+          <stop offset="0" stop-color="#d8d0b6"/>
+          <stop offset=".52" stop-color="#8d9180"/>
+          <stop offset="1" stop-color="#212a26"/>
+        </radialGradient>
+        <radialGradient id="jsBg" cx=".5" cy=".5" r=".75">
+          <stop offset="0" stop-color="#4b100b" stop-opacity=".62"/>
+          <stop offset=".55" stop-color="#120303" stop-opacity=".88"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".97"/>
+        </radialGradient>
+        <filter id="jsBlur"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <rect width="1200" height="800" fill="url(#jsBg)"/>
+      <g transform="translate(600 405)">
+        <path d="M-205 -20 Q-235 -235 -70 -330 Q55 -392 160 -315 Q268 -230 225 -20 Q250 140 130 290 Q40 385 -50 336 Q-180 250 -205 -20Z" fill="#070b0a" opacity=".85" filter="url(#jsBlur)"/>
+        <path d="M-165 -10 Q-190 -200 -50 -278 Q50 -330 135 -260 Q215 -190 180 -10 Q200 125 100 255 Q35 320 -35 280 Q-140 205 -165 -10Z" fill="url(#jsFace)"/>
+        <path d="M-140 -178 Q-80 -282 20 -282 Q100 -280 158 -196 Q70 -238 6 -220 Q-64 -236 -140 -178Z" fill="#0a100e" opacity=".78"/>
+        <ellipse cx="-76" cy="-84" rx="54" ry="70" fill="#030605" transform="rotate(-8 -76 -84)"/>
+        <ellipse cx="80" cy="-88" rx="52" ry="68" fill="#030605" transform="rotate(9 80 -88)"/>
+        <circle cx="-68" cy="-78" r="8" fill="#f2e8cc" opacity=".7"/>
+        <circle cx="72" cy="-84" r="7" fill="#f2e8cc" opacity=".65"/>
+        <path d="M-24 -10 Q-8 18 -30 30 Q-8 40 8 24 Q3 -4 8 -20Z" fill="#0a0f0d" opacity=".72"/>
+        <path d="M-108 96 Q0 46 108 96 Q128 210 46 264 Q0 292 -52 262 Q-126 206 -108 96Z" fill="#050707"/>
+        <g fill="#c9c5ad">
+          <path d="M-86 104 l18 22 l14 -14 l-8 -18Z"/><path d="M-48 102 l14 26 l16 -12 l-8 -20Z"/><path d="M-4 110 l10 26 l18 -10 l-8 -22Z"/><path d="M42 110 l6 24 l20 -8 l-4 -20Z"/><path d="M84 108 l-8 22 l18 4 l0 -20Z"/>
+          <path d="M-70 238 l12 -24 l18 12 l-10 26Z"/><path d="M-28 262 l8 -26 l18 10 l-6 24Z"/><path d="M16 266 l6 -26 l20 6 l-8 26Z"/><path d="M58 246 l4 -24 l18 0 l-6 28Z"/>
+        </g>
+        <g fill="none" stroke="#1e2823" stroke-width="2.5" opacity=".55" stroke-linecap="round">
+          <path d="M-128 -192 Q-80 -250 -20 -258"/><path d="M-130 -150 Q-150 -114 -144 -76"/><path d="M128 -160 Q144 -120 136 -78"/>
+          <path d="M-114 44 Q-100 70 -82 80"/><path d="M120 48 Q110 72 88 82"/><path d="M-50 298 Q-16 314 26 304"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div id="damageVignette" class="damage-vignette" aria-hidden="true"></div>
+  <div id="grain" class="grain" aria-hidden="true"></div>
+
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:999;background:#04090a;color:#eadfc8;display:grid;place-items:center;padding:24px;text-align:center;font-family:Georgia,serif;">
+      FENER’i oynamak için tarayıcınızda JavaScript’i etkinleştirmelisiniz.
+    </div>
+  </noscript>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
